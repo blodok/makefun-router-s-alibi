@@ -14,10 +14,18 @@ LINE = (
 )
 
 
+def validate_entry(line: str) -> str:
+    """Guard: the entry line must be non-empty and 1-199 chars long."""
+    if not line or not (1 <= len(line) <= 199):
+        raise ValueError("entry line must be non-empty and at most 199 chars")
+    return line
+
+
 def main() -> None:
+    line = validate_entry(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(line)
 
 
 if __name__ == "__main__":
